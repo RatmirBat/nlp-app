@@ -147,7 +147,7 @@ def analyze_sentiment(text: str):
 - Не оценивай отдельные слова как негативные без общего негативного смысла.
 - Верни ответ строго в формате:
 label: positive/neutral/negative
-score: число от 0 до 1
+
 
 Текст:
 {text}
@@ -165,7 +165,7 @@ Rules:
 - Official, news-like and informational texts without emotions should be neutral.
 - Return strictly in this format:
 label: positive/neutral/negative
-score: number from 0 to 1
+
 
 Text:
 {text}
@@ -188,13 +188,10 @@ Text:
         else:
             label = "neutral"
 
-        score_match = re.search(r"score:\s*([0-9.]+)", result)
-        score = float(score_match.group(1)) if score_match else 0.8
-
-        return label, round(score, 3), lang
+        return label, lang
 
     except Exception:
-        return "neutral", 0.0, lang
+        return "neutral", lang
 
 
 def generate_text(prompt: str):
@@ -672,13 +669,10 @@ if task == "Анализ тональности":
         if text.strip():
 
             with st.spinner("⏳ Анализируем..."):
-                label, score, lang = analyze_sentiment(text)
+                label, lang = analyze_sentiment(text)
 
             st.success("Готово!")
-
-            st.write("Язык:", "Русский" if lang == "ru" else "English")
             st.write("Тональность:", pretty_sentiment(label, lang))
-            st.write("Уверенность:", score)
 
         else:
             st.warning("Введите текст.")
